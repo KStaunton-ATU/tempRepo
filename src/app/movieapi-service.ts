@@ -9,7 +9,7 @@ import { take } from 'rxjs';
 })
 export class MovieapiService {
   private _http=inject(HttpClient);
-  private _baseUrl = 'http://www.omdbapi.com/';
+  private _baseUrl = 'https://www.omdbapi.com/';
   private _apiKey = 'bd96431';
   public movie = signal<MovieDetails | null>(null);//Either interface object or Null(default null)
   public movies = signal<MovieResults[]>([]);
