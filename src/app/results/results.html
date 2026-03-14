@@ -1,0 +1,31 @@
+<div class="container">
+  @if (movieService.movies(); as moviesCollection){
+  <div class="row">
+
+  @for (movie of moviesCollection; track movie;){
+
+  <div class="col-6 col-sm-4 col-md-3 col-lg-2 m-4">
+    <div class="card">
+      <img src="{{ movie.Poster }}" alt="{{ movie.Poster }} poster" class="card-image-top" />
+    </div>
+    <div class="card-body">
+      <h2 class="text-center">{{ movie.Title }}</h2>
+      <p class="card-text text-center"><strong>Year:</strong> {{ movie.Year }}</p>
+      <p class="card-text text-center"><strong>IMDB:</strong> {{ movie.imdbID }}</p>
+    </div>
+    <div class="card-footer d-flex justify-content-center">
+      <a [routerLink]="['/movie',movie.imdbID]" class="btn btn-primary text-center">View Details</a>
+    </div>
+  </div>
+  }
+</div>
+  
+
+  <div class="d-flex justify-content-between mt-3">
+    <button class="btn btn-secondary" (click)="movieService.previousPage()"
+      [disabled]="movieService.currentPage() == 1">Previous</button>
+    <button class="btn btn-secondary" (click)="movieService.nextPage()"
+      [disabled]="movieService.currentPage() == movieService.maxPages()">Next</button>
+  </div>
+  }
+</div>
